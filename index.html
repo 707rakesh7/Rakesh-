@@ -1,0 +1,607 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🔥 Instagram Nickname Generator - Stylish Boys Names</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
+            background-size: 400% 400%;
+            animation: gradientShift 10s ease infinite;
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            color: white;
+            margin-bottom: 40px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .header h1 {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .header p {
+            font-size: 1.3rem;
+            opacity: 0.95;
+        }
+
+        .generator-section {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            padding: 40px;
+            border-radius: 25px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            margin-bottom: 40px;
+            border: 1px solid rgba(255,255,255,0.3);
+        }
+
+        .controls {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 20px;
+            margin-bottom: 30px;
+            align-items: end;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .input-group label {
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 8px;
+            font-size: 1.1rem;
+        }
+
+        .input-group input, .input-group select {
+            padding: 12px 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            outline: none;
+            border-color: #4ecdc4;
+            box-shadow: 0 0 10px rgba(78, 205, 196, 0.3);
+        }
+
+        .generate-btn {
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            height: fit-content;
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+        }
+
+        .generate-btn:active {
+            transform: translateY(0);
+        }
+
+        .results-section {
+            margin-top: 30px;
+        }
+
+        .results-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .nickname-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .nickname-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(45deg, transparent, rgba(255,255,255,0.1), transparent);
+            transition: transform 0.5s;
+            transform: rotate(45deg) translate(-100%, -100%);
+        }
+
+        .nickname-card:hover::before {
+            transform: rotate(45deg) translate(100%, 100%);
+        }
+
+        .nickname-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+        }
+
+        .nickname-display {
+            font-size: 1.8rem;
+            font-weight: bold;
+            margin-bottom: 15px;
+            word-break: break-all;
+            position: relative;
+            z-index: 1;
+        }
+
+        .copy-btn {
+            background: rgba(255,255,255,0.2);
+            border: 1px solid rgba(255,255,255,0.3);
+            color: white;
+            padding: 8px 15px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s ease;
+            position: relative;
+            z-index: 1;
+        }
+
+        .copy-btn:hover {
+            background: rgba(255,255,255,0.3);
+        }
+
+        .font-styles {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .font-style-card {
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            border: 2px solid #f0f0f0;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .font-style-card:hover {
+            border-color: #4ecdc4;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .font-preview {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #333;
+        }
+
+        .font-name {
+            font-size: 0.9rem;
+            color: #666;
+        }
+
+        .category-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 25px;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+            backdrop-filter: blur(10px);
+        }
+
+        .tab-btn.active {
+            background: white;
+            color: #333;
+        }
+
+        .tab-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .feature-card {
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(15px);
+            padding: 25px;
+            border-radius: 20px;
+            text-align: center;
+            color: white;
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: all 0.3s ease;
+        }
+
+        .feature-card:hover {
+            background: rgba(255,255,255,0.25);
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        @media (max-width: 768px) {
+            .controls {
+                grid-template-columns: 1fr;
+                gap: 15px;
+            }
+            
+            .header h1 {
+                font-size: 2.5rem;
+            }
+
+            .nickname-display {
+                font-size: 1.4rem;
+            }
+
+            .category-tabs {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #4CAF50;
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+            transform: translateX(400px);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🔥 Instagram Nickname Generator</h1>
+            <p>Boys के लिए Stylish Nicknames - Copy करें और Instagram पर Use करें!</p>
+        </div>
+
+        <div class="generator-section">
+            <div class="controls">
+                <div class="input-group">
+                    <label>🎯 आपका नाम या Keyword:</label>
+                    <input type="text" id="nameInput" placeholder="जैसे: Rahul, King, Boss" maxlength="20">
+                </div>
+                
+                <div class="input-group">
+                    <label>📊 कितने Names चाहिए:</label>
+                    <select id="countSelect">
+                        <option value="6">6 Names</option>
+                        <option value="9">9 Names</option>
+                        <option value="12">12 Names</option>
+                        <option value="15">15 Names</option>
+                    </select>
+                </div>
+
+                <button class="generate-btn" onclick="generateNicknames()">
+                    ✨ Generate करें
+                </button>
+            </div>
+
+            <div class="category-tabs">
+                <button class="tab-btn active" onclick="setCategory('cool')">😎 Cool</button>
+                <button class="tab-btn" onclick="setCategory('attitude')">🔥 Attitude</button>
+                <button class="tab-btn" onclick="setCategory('stylish')">💎 Stylish</button>
+                <button class="tab-btn" onclick="setCategory('unique')">⭐ Unique</button>
+                <button class="tab-btn" onclick="setCategory('royal')">👑 Royal</button>
+            </div>
+
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <h2 style="text-align: center; margin-bottom: 20px; color: #333;">🎉 आपके Stylish Nicknames:</h2>
+                <div class="results-grid" id="resultsGrid"></div>
+                
+                <div class="font-styles" id="fontStyles">
+                    <h3 style="grid-column: 1/-1; text-align: center; color: #333; margin-bottom: 10px;">🎨 Different Font Styles में भी Try करें:</h3>
+                </div>
+            </div>
+        </div>
+
+        <div class="features">
+            <div class="feature-card">
+                <span class="feature-icon">📱</span>
+                <h3>Instagram Ready</h3>
+                <p>Direct copy-paste के लिए optimized nicknames</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🎨</span>
+                <h3>Stylish Fonts</h3>
+                <p>Unicode characters के साथ unique styling</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">⚡</span>
+                <h3>Instant Generation</h3>
+                <p>एक click में multiple options generate करें</p>
+            </div>
+            <div class="feature-card">
+                <span class="feature-icon">🔄</span>
+                <h3>Random Combinations</h3>
+                <p>हर बार नए और unique nicknames मिलते हैं</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">
+        📋 Nickname copied to clipboard!
+    </div>
+
+    <script>
+        let currentCategory = 'cool';
+        
+        const nicknameTemplates = {
+            cool: [
+                '${name}_King', '${name}__Boss', 'Cool_${name}', '${name}_Pro', 
+                '${name}_Rider', 'Mr_${name}', '${name}_Hunter', '${name}_Legend',
+                '${name}_Vibe', '${name}_Storm', 'Alpha_${name}', '${name}_Fire'
+            ],
+            attitude: [
+                '${name}_Badboy', '${name}_Savage', 'Bad_${name}', '${name}_Beast', 
+                '${name}_Killer', 'Devil_${name}', '${name}_Monster', '${name}_Rebel',
+                'Dark_${name}', '${name}_Warrior', '${name}_Fighter', 'Rude_${name}'
+            ],
+            stylish: [
+                '${name}✨', '${name}💎', '⭐${name}', '${name}🔥', 
+                '💫${name}', '${name}⚡', '🌟${name}', '${name}💯',
+                '✨${name}✨', '💎${name}💎', '⚡${name}⚡', '🔥${name}🔥'
+            ],
+            unique: [
+                '${name}_07', '${name}_X', '${name}_Z', '${name}_V', 
+                '${name}_Official', '${name}_Real', '${name}_Original', '${name}_One',
+                'The_${name}', 'Only_${name}', '${name}_Unique', '${name}_Special'
+            ],
+            royal: [
+                'King_${name}', '${name}_Royal', 'Prince_${name}', '${name}_Crown', 
+                'Lord_${name}', '${name}_Emperor', 'Raja_${name}', '${name}_Maharaja',
+                '👑${name}', 'Royal_${name}', '${name}_Prince', 'Nawab_${name}'
+            ]
+        };
+
+        const randomWords = {
+            cool: ['Vibe', 'Storm', 'Rider', 'Hunter', 'Legend', 'Pro', 'King', 'Boss'],
+            attitude: ['Savage', 'Beast', 'Devil', 'Monster', 'Rebel', 'Badboy', 'Killer', 'Fighter'],
+            stylish: ['Star', 'Diamond', 'Fire', 'Thunder', 'Lightning', 'Shine', 'Glow', 'Spark'],
+            unique: ['Official', 'Real', 'Original', 'Special', 'Rare', 'Elite', 'Prime', 'Ace'],
+            royal: ['King', 'Prince', 'Lord', 'Emperor', 'Raja', 'Royal', 'Crown', 'Throne']
+        };
+
+        const fontStyles = {
+            'Bold': (text) => text.split('').map(c => {
+                const code = c.charCodeAt(0);
+                if (code >= 65 && code <= 90) return String.fromCharCode(code + 119743);
+                if (code >= 97 && code <= 122) return String.fromCharCode(code + 119737);
+                if (code >= 48 && code <= 57) return String.fromCharCode(code + 120734);
+                return c;
+            }).join(''),
+            'Italic': (text) => text.split('').map(c => {
+                const code = c.charCodeAt(0);
+                if (code >= 65 && code <= 90) return String.fromCharCode(code + 119795);
+                if (code >= 97 && code <= 122) return String.fromCharCode(code + 119789);
+                return c;
+            }).join(''),
+            'Script': (text) => text.split('').map(c => {
+                const code = c.charCodeAt(0);
+                if (code >= 65 && code <= 90) return String.fromCharCode(code + 119899);
+                if (code >= 97 && code <= 122) return String.fromCharCode(code + 119893);
+                return c;
+            }).join(''),
+            'Double Struck': (text) => text.split('').map(c => {
+                const code = c.charCodeAt(0);
+                if (code >= 65 && code <= 90) return String.fromCharCode(code + 120003);
+                if (code >= 97 && code <= 122) return String.fromCharCode(code + 119997);
+                if (code >= 48 && code <= 57) return String.fromCharCode(code + 120744);
+                return c;
+            }).join(''),
+            'Monospace': (text) => text.split('').map(c => {
+                const code = c.charCodeAt(0);
+                if (code >= 65 && code <= 90) return String.fromCharCode(code + 120211);
+                if (code >= 97 && code <= 122) return String.fromCharCode(code + 120205);
+                if (code >= 48 && code <= 57) return String.fromCharCode(code + 120754);
+                return c;
+            }).join(''),
+            'Circled': (text) => text.split('').map(c => {
+                const code = c.charCodeAt(0);
+                if (code >= 65 && code <= 90) return String.fromCharCode(code + 9333);
+                if (code >= 97 && code <= 122) return String.fromCharCode(code + 9327);
+                if (code >= 48 && code <= 57) return String.fromCharCode(code + 9263);
+                return c;
+            }).join('')
+        };
+
+        function setCategory(category) {
+            currentCategory = category;
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+        }
+
+        function generateNicknames() {
+            const nameInput = document.getElementById('nameInput').value.trim();
+            const count = parseInt(document.getElementById('countSelect').value);
+            
+            if (!nameInput) {
+                alert('कृपया अपना नाम या keyword enter करें!');
+                return;
+            }
+
+            const nicknames = generateRandomNicknames(nameInput, count);
+            displayResults(nicknames, nameInput);
+        }
+
+        function generateRandomNicknames(baseName, count) {
+            const templates = nicknameTemplates[currentCategory];
+            const words = randomWords[currentCategory];
+            const nicknames = new Set();
+            
+            // Template-based nicknames
+            templates.forEach(template => {
+                if (nicknames.size < count) {
+                    nicknames.add(template.replace('${name}', baseName));
+                }
+            });
+            
+            // Random combinations
+            while (nicknames.size < count) {
+                const randomWord = words[Math.floor(Math.random() * words.length)];
+                const combinations = [
+                    `${baseName}_${randomWord}`,
+                    `${randomWord}_${baseName}`,
+                    `${baseName}${Math.floor(Math.random() * 999) + 1}`,
+                    `${baseName}_${randomWord}${Math.floor(Math.random() * 99) + 1}`
+                ];
+                
+                const randomCombo = combinations[Math.floor(Math.random() * combinations.length)];
+                nicknames.add(randomCombo);
+            }
+            
+            return Array.from(nicknames).slice(0, count);
+        }
+
+        function displayResults(nicknames, originalName) {
+            const resultsSection = document.getElementById('resultsSection');
+            const resultsGrid = document.getElementById('resultsGrid');
+            const fontStyles = document.getElementById('fontStyles');
+            
+            // Display main nicknames
+            resultsGrid.innerHTML = nicknames.map(nickname => `
+                <div class="nickname-card" onclick="copyToClipboard('${nickname}')">
+                    <div class="nickname-display">${nickname}</div>
+                    <button class="copy-btn">📋 Copy करें</button>
+                </div>
+            `).join('');
+            
+            // Display font style variations
+            const fontStylesHTML = Object.entries(window.fontStyles).map(([styleName, styleFunc]) => `
+                <div class="font-style-card" onclick="copyToClipboard('${styleFunc(originalName)}')">
+                    <div class="font-preview">${styleFunc(originalName)}</div>
+                    <div class="font-name">${styleName}</div>
+                </div>
+            `).join('');
+            
+            fontStyles.innerHTML = `
+                <h3 style="grid-column: 1/-1; text-align: center; color: #333; margin-bottom: 10px;">🎨 Different Font Styles में भी Try करें:</h3>
+                ${fontStylesHTML}
+            `;
+            
+            resultsSection.style.display = 'block';
+            resultsSection.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                showToast('📋 Nickname copied to clipboard!');
+            }).catch(() => {
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = text;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+                showToast('📋 Nickname copied to clipboard!');
+            });
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000);
+        }
+
+        // Make fontStyles available globally
+        window.fontStyles = fontStyles;
+
+        // Enter key support
+        document.getElementById('nameInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                generateNicknames();
+            }
+        });
+
+        // Auto-generate on page load with example
+        window.addEventListener('load', () => {
+            document.getElementById('nameInput').value = 'Hero';
+            setTimeout(() => {
+                generateNicknames();
+            }, 1000);
+        });
+    </script>
+</body>
+</html>
